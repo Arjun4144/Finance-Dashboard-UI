@@ -238,6 +238,15 @@ select.input-control {
   color: var(--danger-color);
 }
 
+/* Spacing Utilities */
+.mb-2 {
+  margin-bottom: 0.5rem;
+}
+
+.mb-4 {
+  margin-bottom: 0.5rem;
+}
+
 /* Basic Grids */
 .grid {
   display: grid;
@@ -280,6 +289,10 @@ select.input-control {
 
   .header-actions {
     gap: 0.5rem;
+  }
+
+  .m-10 {
+    line-height: 1 !important;
   }
 
   /* Hide text in role switcher on mobile if very tight, but keep dropdown for now */

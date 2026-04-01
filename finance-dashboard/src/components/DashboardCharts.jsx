@@ -81,18 +81,18 @@ const DashboardCharts = () => {
       {/* Spending Breakdown Pie Chart */}
       <div className="surface">
         <h3 className="text-lg font-semibold mb-4">Spending Breakdown</h3>
-        <div style={{ width: '100%', height: 300 }}>
+        <div style={{ width: '100%', minHeight: 300 }}>
           {categoryData.length > 0 ? (
-            <ResponsiveContainer>
+            <ResponsiveContainer width="100%" height={300}>
               <PieChart>
                 <Tooltip contentStyle={customTooltipStyle} formatter={(value) => `$${value}`} />
-                <Legend verticalAlign="bottom" height={36} />
+                <Legend verticalAlign="bottom" />
                 <Pie
                   data={categoryData}
                   cx="50%"
-                  cy="45%"
-                  innerRadius={60}
-                  outerRadius={100}
+                  cy="40%"
+                  innerRadius={50}
+                  outerRadius={80}
                   paddingAngle={5}
                   dataKey="value"
                 >
@@ -103,7 +103,7 @@ const DashboardCharts = () => {
               </PieChart>
             </ResponsiveContainer>
           ) : (
-            <div style={{ height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--text-secondary)' }}>
+            <div style={{ height: 350, display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--text-secondary)' }}>
               No expense data available.
             </div>
           )}

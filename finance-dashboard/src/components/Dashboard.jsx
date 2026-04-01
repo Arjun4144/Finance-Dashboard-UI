@@ -61,7 +61,7 @@ const Dashboard = () => {
 
   return (
     <div className="fade-in">
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem' }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '1.5rem' }}>
         <h1 className="text-3xl font-bold">Overview</h1>
         <div className="text-sm text-muted">
           Showing data dynamically updated from your transactions
