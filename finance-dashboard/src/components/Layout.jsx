@@ -2,14 +2,21 @@ import React, { useState } from 'react';
 import Sidebar from './Sidebar';
 import Header from './Header';
 
-// We pass children or dynamic components based on the activeTab
 const Layout = ({ children, activeTab, setActiveTab }) => {
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+
   return (
     <div className="app-container">
-      <Sidebar activeTab={activeTab} setActiveTab={setActiveTab} />
+      {/* Mobile Overlay */}
+      <div 
+        className={`sidebar-overlay ${isSidebarOpen ? 'open' : ''}`}
+        onClick={() => setIsSidebarOpen(false)}
+      />
+      
+      <Sidebar activeTab={activeTab} setActiveTab={setActiveTab} isOpen={isSidebarOpen} setIsOpen={setIsSidebarOpen} />
       
       <main className="main-content">
-        <Header />
+        <Header toggleSidebar={() => setIsSidebarOpen(!isSidebarOpen)} />
         <div className="content-inner fade-in">
           {children}
         </div>

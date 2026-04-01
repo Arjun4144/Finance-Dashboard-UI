@@ -1,19 +1,25 @@
 import React from 'react';
-import { Sun, Moon, Shield, ShieldAlert } from 'lucide-react';
+import { Sun, Moon, Shield, ShieldAlert, Menu } from 'lucide-react';
 import { useFinance } from '../context/FinanceContext';
 
-const Header = () => {
+const Header = ({ toggleSidebar }) => {
   const { theme, toggleTheme, role, switchRole } = useFinance();
 
   return (
     <header className="top-header">
-      <div className="header-title">
-        <h2 className="text-xl font-bold">Finance Dashboard</h2>
+      <div className="header-title" style={{ display: 'flex', alignItems: 'center' }}>
+        <button className="menu-toggle" onClick={toggleSidebar} aria-label="Toggle Menu">
+          <Menu size={24} />
+        </button>
+        <div>
+          <h2 className="text-xl font-bold m-10"><span className="text-primary">Hey {role}!</span></h2>
+          <p className="text-xs text-muted" style={{ marginTop: '-4px' }}>Welcome back to your finance overview.</p>
+        </div>
       </div>
       
       <div className="header-actions">
         {/* Role Switcher */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginRight: '1rem' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginRight: '1rem' ,marginLeft: '1rem'}}>
           <span className="text-sm text-muted">Role:</span>
           <select 
             className="input-control" 
@@ -34,7 +40,7 @@ const Header = () => {
         
         {/* User Avatar Placeholder */}
         <div style={{ width: '36px', height: '36px', borderRadius: '50%', backgroundColor: 'var(--primary-color)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'white', fontWeight: 'bold' }}>
-          JS
+          AJ
         </div>
       </div>
     </header>
